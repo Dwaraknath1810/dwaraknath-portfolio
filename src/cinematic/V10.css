@@ -88,9 +88,6 @@
 .film-app[data-theme] .film-scene-dot { border-color:var(--f-muted); }
 .film-app[data-theme] .film-scene-navigation a.is-active .film-scene-dot { background:var(--f-red); border-color:var(--f-red); box-shadow:0 0 0 4px var(--accent-soft); }
 .film-app[data-theme] .film-scene-number { color:var(--f-white); }
-.cinematic-control { position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); right:20px; z-index:55; min-height:44px; border:1px solid var(--f-line); padding:10px 14px; border-radius:30px; background:var(--panel); color:var(--f-muted); font-size:9px; letter-spacing:.1em; }
-.cinematic-control span { color:var(--f-red); margin-right:6px; }
-.cinematic-control:disabled { cursor:default; }
 .film-app[data-theme] .film-reading-progress-bar { background:var(--f-red); box-shadow:none; }
 .film-app[data-theme] :focus-visible { outline:2px solid var(--f-red); outline-offset:5px; }
 @media(min-width:768px) and (max-width:1200px) { .film-app[data-theme] .film-header-label { display:none; } .film-app[data-theme] .film-navigation { gap:14px; } .film-app[data-theme] .film-navigation a { font-size:10px; } }
@@ -134,7 +131,6 @@
   .film-app[data-theme] .film-finale-silhouette { inset:300px 20% auto; height:380px; }
   .film-app[data-theme] .film-finale-foot { flex-direction:column; line-height:1.8; padding-bottom:50px; }
   .film-app[data-theme] .film-scene-navigation { display:none; }
-  .cinematic-control { right:12px; bottom:12px; min-height:40px; }
 }
 /* Mobile portraits use HTML within the composition; 3D environment remains behind them. */
 @media(prefers-reduced-motion:reduce) {
@@ -152,7 +148,7 @@ html[data-cinematic=fallback] .film-universe-halo { filter:none; }
   .film-app[data-theme] .film-universe-content h2 { position:relative; width:fit-content; background:var(--f-ink); }
   html[data-cinematic=fallback] .film-universe-halo { top:240px; right:10%; width:80%; }
 }
-.film-app[data-theme] :is(.film-theme-toggle,.film-menu-button,.cinematic-control) { font-size:10px; }
+.film-app[data-theme] :is(.film-theme-toggle,.film-menu-button) { font-size:10px; }
 
 @media(max-width:767px) { .film-app[data-theme] .film-portrait { object-position:center top; } }
 .film-app[data-theme] .film-project-card--flagship .film-project-glyph { font-size:clamp(36px,5.3vw,72px); white-space:nowrap; }

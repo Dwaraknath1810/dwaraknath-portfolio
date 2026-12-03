@@ -25,7 +25,7 @@ Node 22.12+ is required. Browser checks use installed Chrome. Set `CHROME_BINARY
 
 Both the opening and finale use the existing `public/hero-portrait-cutout.webp`. There are no alternate poses, photo textures, image switches or decorative rings at those sections. The image stays in HTML in all modes. The original JPEG remains the loading-error fallback.
 
-Reduced motion, WebGL2 capability checks, low-memory detection, context loss, an error boundary and a manual static toggle preserve the full portfolio without WebGL. Mobile uses fewer particles and dedicated portrait framing.
+Reduced motion, WebGL2 capability checks, low-memory detection, context loss, and an error boundary preserve the full portfolio without WebGL. Mobile uses fewer particles and dedicated portrait framing.
 
 ## Content and privacy
 
