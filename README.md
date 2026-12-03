@@ -1,134 +1,36 @@
 # Dwaraknath Balaji — AI Engineer Portfolio
 
-An interactive, five-scene cinematic portfolio built with React, TypeScript, Vite, Framer Motion, and Lucide React. The public-facing site showcases enterprise AI engineering experience, RAG architecture concepts, toolchain, career history, and verifiable machine-learning projects.
+React, TypeScript and Vite portfolio with graphite/crimson dark mode and pearl/crimson light mode. Full V10 layouts cover the opening, recruiter brief, Intelligence Universe, workbench, Project Universe and contact section. The original Time Machine and the original portrait are preserved by explicit owner preference.
 
-## Verified resume and public case studies
-
-- Public two-page resume: [Dwaraknath Balaji — AI Engineer](public/Dwaraknath_Balaji_AI_Engineer_Resume.pdf) (updated from owner-supplied resume on 26 November 2026).
-- **Agent Intelligence** — personal multi-agent research application; local and offline tested, live API validation pending, private source.
-- **JARVIS** — local-first macOS assistant with tool routing, human approval, memory and browser/mock-provider testing; private source.
-- Both flagship case studies use original architecture illustrations, not screenshots or public demos. No private source files are copied.
-- [Driver Drowsiness Detection](https://github.com/Dwaraknath1810/Driver-drowsiness-detection) — original notebook source; training curves extracted from the notebook and stored locally under `public/projects/`.
-- [Sentiment Analysis](https://github.com/Dwaraknath1810/Sentimental-analysis) — public Jupyter notebook.
-- Enterprise AI and agentic workflow case studies use original **conceptual** architecture diagrams only. They do not disclose proprietary software names, private implementation details, or fabricated project screenshots.
-
-Performance figures on the site (92% model classification accuracy and 88% F1-score) originate in the submitted resume. They are not portrayed as independently audited benchmarks. Original diagrams carry explicit conceptual labels.
-
-## Portfolio content maintenance
-
-Update `src/data/cinematic.ts` for current experience, public repository links, capabilities, citations and portfolio metrics. Components for the live five-scene site are in `src/cinematic/`; older `src/sections/` components remain in source but are not used by the live entry point.
-
-
-
-## Local development
+## Development and verification
 
 ```sh
-npm install
+npm ci
 npm run dev
-```
-
-Open the URL Vite prints. To validate and preview production output:
-
-```sh
 npm run lint
+npm test
 npm run build
-npm run preview
+npm run preview -- --host 127.0.0.1 --port 4173
+# In a second terminal:
+npm run test:browser
 ```
 
-Use the committed `package-lock.json` with `npm ci` for reproducible installations. The project was built on macOS ARM64 using Node 25.8.0, npm 11.11.0, and Git 2.51.2. Vite 8 requires a compatible modern Node version; see its [official guide](https://vite.dev/guide/).
-
-## Personalize the content
-
-Edit `src/data/cinematic.ts` for the active site's identity, projects, experience, technical skills and contact details.
-
-The two contact methods are centralized in `contactLinks`:
-
-- Email: `dwaraknath.balaji@gmail.com`.
-- GitHub: `https://github.com/Dwaraknath1810`.
-
-The email address is displayed in full and opens a `mailto:` link. The GitHub profile is displayed without the URL scheme and opens in a new tab with `noopener noreferrer`. Updating either value in the data file updates its display and destination together.
-
-The three work entries are explicitly labeled **Project direction**, with conceptual illustrations and expandable approaches. Replace these with substantiated case studies when actual project material is available. No dates, metrics, client claims, or repository URLs were inferred.
-
-The copyright year is calculated automatically. Edit SEO and social preview text in `index.html`. Add a canonical URL and absolute social image URL only after choosing an actual production domain.
+Node 22.12+ is required. Browser checks use installed Chrome. Set `CHROME_BINARY` on Linux or another local installation, and `PORTFOLIO_URL` to choose a different server. Screenshots and JSON reports are written under ignored `.qa/v10/` and uploaded by GitHub Actions.
 
 ## Architecture
 
-```text
-.
-├── .gitignore
-├── README.md
-├── dwaraknath-portrait.png          # untouched source supplied by the owner
-├── eslint.config.js
-├── index.html                      # title, SEO, social metadata, no-JS message
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── tsconfig.app.json
-├── tsconfig.node.json
-├── vite.config.ts
-├── public/
-│   └── favicon.png
-├── scripts/
-│   └── browser-check.mjs           # optional macOS Chrome verification
-└── src/
-    ├── App.tsx
-    ├── main.tsx
-    ├── assets/
-    │   ├── dwaraknath-portrait.png  # byte-identical source copy
-    │   ├── dwaraknath-portrait.jpg
-    │   └── dwaraknath-portrait-small.jpg
-    ├── components/
-    │   ├── layout/
-    │   │   ├── Header.tsx
-    │   │   └── Footer.tsx
-    │   └── ui/
-    │       ├── ProjectArtwork.tsx
-    │       ├── Reveal.tsx
-    │       └── SectionLabel.tsx
-    ├── data/
-    │   └── portfolio.ts
-    ├── sections/
-    │   ├── Hero.tsx
-    │   ├── About.tsx
-    │   ├── Expertise.tsx
-    │   ├── Projects.tsx
-    │   ├── Experience.tsx
-    │   ├── Capabilities.tsx
-    │   ├── Philosophy.tsx
-    │   └── Contact.tsx
-    └── styles/
-        ├── global.css
-        ├── header.css
-        └── artwork.css
-```
+`src/cinematic/director.ts` uses one passive GSAP ScrollTrigger to coordinate chapter progress, camera movement, transitions and the reading indicator. Native scrolling works in both directions. `CinematicLayer.tsx` lazy-loads an optional, demand-rendered Three.js / React Three Fiber canvas. `World.tsx` mounts the active neural network or project environment, with particles, theme-aware materials, camera tracks and reduced mobile detail. Rendering settles at rest and pauses in hidden documents. Important content stays in accessible HTML.
 
-Generated `node_modules/`, `dist/`, `.npm-cache/`, and `.qa/` are ignored by Git. The Vite template's demonstration components, illustrations, and styles were removed.
+`V10.css` styles the full updated section layouts. `TimelineLegacy.css` protects the original clock, timeline spacing and colours. The timeline's original pointer/year controls remain independent of the 3D director, and the canvas is hidden over that section. Framer Motion handles independent HTML entrances and card hover interactions.
 
-## Design and behavior
+Both the opening and finale use the existing `public/hero-portrait-cutout.webp`. There are no alternate poses, photo textures, image switches or decorative rings at those sections. The image stays in HTML in all modes. The original JPEG remains the loading-error fallback.
 
-- Charcoal `#101112`, off-white `#eeefec`, secondary gray `#969b9f`, fine borders `#303336`, metallic blue `#abc2d4`.
-- One self-hosted Manrope variable font, limited to the Latin WOFF2 file. No remote font requests.
-- CSS tokens cover surfaces, colors, spacing, content width, gutters, and responsive type. Tailwind's Vite integration supplies utility styles.
-- Hero uses responsive JPEG sources, explicit dimensions, a high-priority fetch, CSS monochrome treatment, and responsive object positioning. Masked headline lines overlap a wider portrait frame; mobile uses its own title placement and crop. Neither original PNG is rewritten.
-- Expertise is a numbered native disclosure index. Projects use large chapter numbers, varied desktop proportions, and native expandable approaches. Their CSS illustrations depict semantic retrieval, structured tool execution, and source-to-response evidence.
-- Experience omits unprovided dates. Capabilities use four typographic groups. A silver-blue philosophy section presents the four-step engineering loop.
-- Below 1024px navigation becomes a keyboard-accessible disclosure. Below 641px the hero is recomposed, projects stack, and content spacing changes. Tablet capabilities use two columns.
-- Navigation follows the current section with `aria-current` and a discreet underline. The header gains definition after scrolling; the mobile menu closes on Escape, selection, or keyboard focus leaving the header.
-- Framer Motion handles one-time headline masks, image reveals, section entrances, and a hero rule reveal through `LazyMotion`. Hover movement stays subtle; no continuous animation, springs, GSAP, or animation timers.
+Reduced motion, WebGL2 capability checks, low-memory detection, context loss, an error boundary and a manual static toggle preserve the full portfolio without WebGL. Mobile uses fewer particles and dedicated portrait framing.
 
-## Accessibility and verification
+## Content and privacy
 
-Semantic landmarks, one H1, ordered section headings, skip link, visible keyboard focus, meaningful portrait alt text, decorative artwork hidden from assistive technology, native disclosures, mobile navigation state announcements, and Escape dismissal with focus return are included. Reduced motion disables CSS animation and smooth scrolling, and prevents entrance transforms in Framer Motion.
+`src/data/cinematic.ts` remains the authoritative career/project source. The six projects, original professional descriptions and titles, resume PDF, certifications, tool logos, architecture diagrams, real notebook training evidence, public source links, private-source disclosures and SEO are preserved. Agent Intelligence and JARVIS are independent personal applications; their implementation/testing limitations remain disclosed. Enterprise diagrams are conceptual. Resume metrics are not independent production benchmarks. Do not add confidential platform names, customers or unsupported claims.
 
-The optional browser check uses the existing macOS Google Chrome installation and Node's built-in WebSocket support; it does not download browser software or add dependencies. Start `npm run dev` in another terminal, then:
+## Deployment
 
-```sh
-node scripts/browser-check.mjs
-```
-
-Set `PORTFOLIO_URL` to the URL printed by a different local server when needed. Browser output and screenshots are saved in `.qa/`. The check covers 320, 390, 430, 768, 1024, 1280, 1440, and 1920px widths, overflow, images, active navigation, contact destinations, disclosures, reduced motion, and runtime errors. Normal-motion entrances and keyboard activation are also checked from a fresh page load. This is targeted verification, not a comprehensive assistive-technology audit.
-
-## Scope
-
-This is a local static portfolio. Contact methods use the owner's supplied email and GitHub profile. Project artwork is conceptual, and the page includes no contact form or fabricated case-study destinations. Social metadata has no invented production URL or image. No GitHub repository, remote, credentials, or hosting is configured.
+Use only the existing GitHub repository and Vercel project. Development stays on the feature branch and consolidated PR. Preview authentication remains enabled; automation without a Vercel session cannot inspect the deployed page. Production stays unchanged until owner approval. Roll back through a revert PR or the existing Vercel deployment history, without force-pushing.
