@@ -65,7 +65,10 @@ try {
         check(`${theme} ${width}: title, anchors, six projects`,layout.scrollWidth<=width&&layout.h1Right<=width&&layout.missing.length===0&&layout.headings===1&&layout.projects===6,layout)
         for (const id of ids) {
           await scroll(id)
-          if(id==='timeline') check(`${theme} ${width}: original clock stays visible without 3D`,await evalJS(`getComputedStyle(document.querySelector('.film-clock')).visibility==='visible'&&Number(getComputedStyle(document.querySelector('.cinematic-canvas')).opacity)===0`))
+          if(id==='timeline') {
+            check(`${theme} ${width}: original clock stays visible without 3D`,await evalJS(`getComputedStyle(document.querySelector('.film-clock')).visibility==='visible'&&Number(getComputedStyle(document.querySelector('.cinematic-canvas')).opacity)===0`))
+            check(`${theme} ${width}: year buttons clear 06 and history`,await evalJS(`(() => {const six=document.querySelector('.film-clock-face span:nth-child(3)').getBoundingClientRect(),buttons=document.querySelector('.film-year-buttons').getBoundingClientRect(),history=document.querySelector('.film-timeline-items').getBoundingClientRect();return buttons.top>=six.bottom+16&&history.top>=buttons.bottom+16})()`))
+          }
           else check(`${theme} ${width} ${id}: canvas is not covered by scene background`,await evalJS(`getComputedStyle(document.getElementById('${id}')).backgroundImage==='none'&&getComputedStyle(document.getElementById('${id}')).backgroundColor==='rgba(0, 0, 0, 0)'`))
           check(`${theme} ${width} ${id}: no overflow`,await evalJS('document.documentElement.scrollWidth<=innerWidth'))
           if ([390,1440].includes(width)) await capture(`${width}-${theme}-${id}`)
