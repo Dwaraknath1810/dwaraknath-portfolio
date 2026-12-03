@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowDown, ChevronRight, GitBranch, Mail, Moon, MoveUpRight, Sun } from 'lucide-react'
-import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import fallbackPortrait from '../assets/dwaraknath-portrait.jpg'
 import { career, featuredProjects, skillGroups, credentials, identity, contactLinks } from '../data/cinematic'
 import { ProjectCard } from './ProjectCard'
 import { ScrollProgress } from './ScrollProgress'
 import { SceneNavigation } from './SceneNavigation'
 import { SceneDivider } from './SceneDivider'
+import { CinematicLayer } from './CinematicLayer'
+import { useCinematicDirector } from './director'
 import { EngineeringWorkbench } from './EngineeringWorkbench'
 import { RecruiterOverview } from './RecruiterOverview'
 import './CinematicStory.css'
 import { useCardProximity } from './useCardProximity'
 import './CardProximity.css'
-import './ThemeRefresh.css'
+import './V10.css'
+import './TimelineLegacy.css'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -20,12 +23,18 @@ type Theme = 'dark' | 'light'
 
 function StoryHeader({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
   const [menu, setMenu] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setMenu(false); menuButton.current?.focus() } }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [])
   return (
     <header className="film-header">
       <a className="film-monogram" href="#intro" aria-label="Dwaraknath Balaji, home">DB<span>.</span></a>
       <span className="film-header-label">DWARAKNATH BALAJI <i /> AI ENGINEER</span>
       <button className="film-theme-toggle" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'}>{theme === 'dark' ? <Sun size={17} aria-hidden="true"/> : <Moon size={17} aria-hidden="true"/>}<span>{theme === 'dark' ? 'LIGHT' : 'DARK'}</span></button>
-      <button className="film-menu-button" type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="film-nav">MENU <span>{menu ? '−' : '+'}</span></button>
+      <button ref={menuButton} className="film-menu-button" type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="film-nav">MENU <span>{menu ? '−' : '+'}</span></button>
       <nav id="film-nav" className={menu ? 'film-navigation is-open' : 'film-navigation'} aria-label="Portfolio scenes">
         {[['intro','Introduction'],['snapshot','Quick Brief'],['universe','The work'],['timeline','Timeline'],['workbench','Tools & Work'],['projects','Projects'],['finale','Contact']].map(([id,label])=><a key={id} onClick={()=>setMenu(false)} href={`#${id}`}>{label}</a>)}
       </nav>
@@ -35,21 +44,17 @@ function StoryHeader({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: ()
 
 function Entrance() {
   const reduce = useReducedMotion()
-  const sectionRef=useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({target: sectionRef, offset: ['start start','end start']})
-  const portraitY = useTransform(scrollYProgress,[0,1],[0,100])
-  const textY = useTransform(scrollYProgress,[0,1],[0,-65])
-  const opacity = useTransform(scrollYProgress,[0,.75],[1,.25])
   return (
-    <section id="intro" ref={sectionRef} className="film-scene film-entrance" aria-label="Introduction">
+    <section id="intro" className="film-scene film-entrance" aria-label="Introduction">
+      <div className="opening-composition">
       <div className="film-ambient film-ambient-blue" aria-hidden="true"/>
       <div className="film-grain" aria-hidden="true"/>
       <div className="film-entrance-light film-entrance-light-a" aria-hidden="true"/>
       <div className="film-entrance-light film-entrance-light-b" aria-hidden="true"/>
       <span className="film-side-label">A PERSONAL STORY IN FIVE SCENES · {new Date().getFullYear()}</span>
-      <m.div className="film-entrance-type" style={reduce?undefined:{y:textY,opacity}}>
+      <m.div className="film-entrance-type" >
         <m.p className="film-kicker" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.8}}>01 / THE OPENING — ENGINEERING INTELLIGENCE</m.p>
-        <h1><m.span initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,ease}}>DWARAKNATH</m.span><m.span className="film-title-second" initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,delay:.15,ease}}>BALAJI<span className="film-accent">.</span></m.span></h1>
+        <h1 id="hero-title"><m.span initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,ease}}>DWARAKNATH</m.span><m.span className="film-title-second" initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,delay:.15,ease}}>BALAJI<span className="film-accent">.</span></m.span></h1>
         <m.p className="film-entrance-subtitle" initial={reduce?false:{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.55}}>AI ENGINEER <span>—</span> RAG / MULTI-AGENT SYSTEMS</m.p>
         <p className="film-hero-description">Enterprise AI, full-stack agentic applications and evidence-based evaluation.</p>
         <div className="film-hero-actions">
@@ -59,14 +64,15 @@ function Entrance() {
         <a className="film-brief-anchor" href="#finale">CONTACT <ChevronRight size={15} aria-hidden="true"/></a>
         </div>
       </m.div>
-      <m.div className="film-portrait-wrap" style={reduce?undefined:{y:portraitY}}>
+      <m.div className="film-portrait-wrap" >
         <div className="film-portrait-spotlight" aria-hidden="true"/>
-        <m.img className="film-portrait" src="/hero-portrait-cutout.webp" onError={e=>{e.currentTarget.onerror=null; e.currentTarget.src=fallbackPortrait}} width="1122" height="1402" alt="Dwaraknath Balaji in a black suit" fetchPriority="high" initial={reduce?false:{opacity:0,y:95,scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:1.35,delay:.15,ease}}/>
+        <m.img className="film-portrait" src="/hero-portrait-cutout.webp" onError={e=>{e.currentTarget.onerror=null; e.currentTarget.srcset=''; e.currentTarget.src=fallbackPortrait}} width="1122" height="1402" alt="Dwaraknath Balaji in a black suit" fetchPriority="high" initial={reduce?false:{opacity:0,y:95,scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:1.35,delay:.15,ease}}/>
       </m.div>
       <div className="film-entrance-bottom">
         <span>BUILDING SYSTEMS THAT <strong>RETRIEVE, REASON & ACT.</strong></span>
         <a href="#universe">SCROLL TO ENTER <ArrowDown size={15}/></a>
         <span className="film-index">01 / 05</span>
+      </div>
       </div>
     </section>
   )
@@ -74,18 +80,15 @@ function Entrance() {
 
 function Universe() {
   const reduce=useReducedMotion()
-  const ref=useRef<HTMLElement>(null)
-  const { scrollYProgress }=useScroll({target:ref,offset:['start end','end start']})
-  const orbY=useTransform(scrollYProgress,[0,1],[-85,90])
-  const orbRotation=useTransform(scrollYProgress,[0,1],[-25,30])
   return (
-    <section id="universe" className="film-scene film-universe" ref={ref}>
+    <section id="universe" className="film-scene film-universe">
       <div className="film-universe-orbital" aria-hidden="true">
-        <m.div className="film-universe-halo" style={reduce?undefined:{y:orbY,rotate:orbRotation}}>
+        <m.div className="film-universe-halo" >
           <div className="film-orbit film-orbit-a"/><div className="film-orbit film-orbit-b"/><div className="film-orbit film-orbit-c"/><div className="film-core"/>
         </m.div>
       </div>
       <div className="film-scene-content film-universe-content">
+        <div className="neural-caption" aria-hidden="true"><span>CONNECTED INTELLIGENCE</span><span>RETRIEVE / REASON / ACT</span></div>
         <p className="film-kicker">02 / THE INTELLIGENCE UNIVERSE</p>
         <h2>WHERE DATA<br/><em>BECOMES</em><br/>DECISIONS<span className="film-accent">.</span></h2>
         <p className="film-universe-summary">{identity.summary}</p>
@@ -133,16 +136,12 @@ function TimeMachine() {
 }
 
 function ProjectUniverse() {
-  const reduce=useReducedMotion()
-  const ref=useRef<HTMLElement>(null)
-  const {scrollYProgress}=useScroll({target:ref,offset:['start end','end start']})
-  const shift=useTransform(scrollYProgress,[0,1],[-60,45])
   const [filter,setFilter]=useState<'all' | 'professional' | 'personal' | 'ml'>('all')
   const visibleProjects=featuredProjects.map((project,index)=>({project,index})).filter(({project})=>filter==='all' || project.kind===filter)
   return (
-    <section id="projects" className="film-scene film-projects" ref={ref}>
+    <section id="projects" className="film-scene film-projects">
       <div className="film-project-grid" aria-hidden="true"/>
-      <m.div className="film-project-aura" style={reduce?undefined:{y:shift}} aria-hidden="true"/>
+      <m.div className="film-project-aura"  aria-hidden="true"/>
       <div className="film-scene-content">
         <p className="film-kicker">04 / PROJECT UNIVERSE</p>
         <h2>BUILT TO <em>MATTER.</em></h2>
@@ -191,6 +190,7 @@ function Finale() {
 export function CinematicStory() {
   const root = useRef<HTMLDivElement>(null)
   useCardProximity(root)
+  useCinematicDirector(root)
   const [theme, setTheme] = useState<Theme>(() => {
     try { return window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark' }
     catch { return 'dark' }
@@ -202,11 +202,12 @@ export function CinematicStory() {
   }, [theme])
   return (
     <div ref={root} className="film-app" data-theme={theme}>
-      <a className="film-skip" href="#universe">Skip introduction</a>
+      <a className="film-skip" href="#snapshot">Skip introduction / Recruiter Quick Brief</a>
+      <CinematicLayer theme={theme}/>
       <ScrollProgress/>
       <StoryHeader theme={theme} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}/>
       <SceneNavigation/>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Entrance/>
         <RecruiterOverview/>
         <SceneDivider step={0}/>
