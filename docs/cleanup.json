@@ -3,126 +3,147 @@
     "path": "src/sections/Projects.tsx",
     "bytes": 2760,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 2760
   },
   {
     "path": "src/sections/Hero.tsx",
     "bytes": 6552,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 6552
   },
   {
     "path": "src/sections/Experience.tsx",
     "bytes": 1551,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 1551
   },
   {
     "path": "src/sections/Philosophy.tsx",
     "bytes": 1624,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 1624
   },
   {
     "path": "src/sections/Contact.tsx",
     "bytes": 1824,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 1824
   },
   {
     "path": "src/sections/Capabilities.tsx",
     "bytes": 1042,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 1042
   },
   {
     "path": "src/sections/Expertise.tsx",
     "bytes": 1149,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 1149
   },
   {
     "path": "src/sections/About.tsx",
     "bytes": 894,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 894
   },
   {
     "path": "src/sections/Interlude.tsx",
     "bytes": 3430,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 3430
   },
   {
     "path": "src/components/ui/SectionLabel.tsx",
     "bytes": 218,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 218
   },
   {
     "path": "src/components/ui/ProjectArtwork.tsx",
     "bytes": 4885,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 4885
   },
   {
     "path": "src/components/ui/Reveal.tsx",
     "bytes": 891,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 891
   },
   {
     "path": "src/components/layout/Footer.tsx",
     "bytes": 456,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 456
   },
   {
     "path": "src/components/layout/Header.tsx",
     "bytes": 5534,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 5534
   },
   {
     "path": "src/data/portfolio.ts",
     "bytes": 7161,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 7161
   },
   {
     "path": "src/styles/header.css",
     "bytes": 5032,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 5032
   },
   {
     "path": "src/styles/artwork.css",
     "bytes": 12906,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 12906
   },
   {
     "path": "src/styles/cinematic.css",
     "bytes": 15069,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/cinematic/"
+    "replacement": "src/cinematic/",
+    "recoveredBytes": 15069
   },
   {
     "path": "src/assets/dwaraknath-portrait-small.jpg",
     "bytes": 59202,
     "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
-    "replacement": "src/assets/dwaraknath-portrait.jpg"
+    "replacement": "src/assets/dwaraknath-portrait.jpg",
+    "recoveredBytes": 59202
   },
   {
     "path": "src/assets/dwaraknath-portrait.png",
     "bytes": 1778210,
     "reason": "Byte-identical duplicate; source/reference preserved",
-    "replacement": "dwaraknath-portrait.png"
+    "replacement": "dwaraknath-portrait.png",
+    "recoveredBytes": 1778210
   },
   {
     "path": "public/hero-portrait-cutout.webp",
     "bytes": 122718,
-    "reason": "Byte-identical duplicate; source/reference preserved",
-    "replacement": "public/cinematic/character/original.webp"
+    "reason": "Canonical path relocation, byte-identical; no disk recovery attributed to the move",
+    "replacement": "public/cinematic/character/original.webp",
+    "recoveredBytes": 0
   }
 ]
