@@ -1,0 +1,73 @@
+/* Approved graphite / pearl palette on the existing portfolio layout. */
+.film-app[data-theme] { --f-ink:#08090d; --f-white:#f5f5f7; --f-muted:#a7adb9; --f-red:#d65c68; --f-line:#a7adb92e; --panel:#10131cee; --surface:#171b26; --accent-soft:#d65c6814; --button:#a43740; background:var(--f-ink); color:var(--f-white); }
+.film-app[data-theme=light] { --f-ink:#f6f4f0; --f-white:#20232c; --f-muted:#565d69; --f-red:#a43740; --f-line:#565d6938; --panel:#fffffff2; --surface:#eae7e3; --accent-soft:#a437400c; --button:#a43740; background:var(--f-ink); color:var(--f-white); }
+.film-app[data-theme] :is(.film-card-number,.film-text-link,.film-brief-roles li span,.film-brief-proof-index,.film-project-source,.film-workbench-category,.film-workbench-pipeline-index,.film-workbench-process-label) { color:var(--f-red); }
+.film-app[data-theme] :is(.film-universe-summary,.film-project-intro,.film-finale-statement,.film-skill-card p,.film-project-information>p,.film-brief-headline>p,.film-brief-roles li p,.film-brief-focus-items span,.film-brief-proof p,.film-brief-public-head>p,.film-brief-evidence-note,.film-workbench-heading>p,.film-workbench-description,.film-workbench-disclosure,.film-workbench-tool-copy small,.film-workbench-process-intro>p,.film-workbench-pipeline li p,.film-workbench-evidence-note,.film-workbench-usecase>p,.film-project-detail-content p,.film-case-list,.film-project-diagram figcaption,.film-project-evidence-image figcaption,.film-project-private,.film-project-count) { color:var(--f-muted); }
+.film-app[data-theme] :is(.film-brief-panel-title h3,.film-brief-public-head h3,.film-brief-focus-items strong,.film-brief-proof h4,.film-brief-proof>strong,.film-project-result,.film-workbench-feature h3,.film-workbench-tool-copy strong,.film-workbench-toolhead h3,.film-workbench-metric strong,.film-workbench-metric span,.film-workbench-pipeline h4,.film-project-details summary,.film-project-detail-content h4) { color:var(--f-white); }
+.film-app[data-theme] :is(.film-brief-roles li,.film-brief-focus-items>div,.film-workbench-pipeline li,.film-workbench-metric,.film-accolades span,.film-finale-foot,.film-project-details) { border-color:var(--f-line); }
+.film-app[data-theme] :is(.film-brief-panel-title svg,.film-brief-public-head svg,.film-workbench-toolhead svg,.film-workbench-evidence-head svg) { color:var(--f-red); }
+.film-app[data-theme] .film-project-intro { max-width:48ch; }
+.film-app[data-theme] .film-project-cards { perspective:1600px; margin-top:60px; align-items:start; }
+.film-app[data-theme] .film-project-card:nth-child(even) { margin-top:65px; }
+.film-app[data-theme] .film-project-card { will-change:auto; }
+.film-app[data-theme] .film-project-art { min-height:220px; background:radial-gradient(ellipse at 60% 30%,var(--accent-soft),transparent 70%),var(--surface); }
+.film-app[data-theme] .film-project-glyph { color:var(--f-red); opacity:.8; font-size:110px; }
+.film-app[data-theme] .film-project-art>span { color:var(--f-muted); }
+.film-app[data-theme] .film-project-information { padding:28px; }
+.film-app[data-theme] .film-project-information h3 { font-size:clamp(23px,2.25vw,32px); line-height:1.2; }
+.film-app[data-theme] .film-project-tags span { color:var(--f-muted); border-color:var(--f-line); }
+.film-app[data-theme] .film-project-filters { gap:10px; }
+.film-app[data-theme] .film-project-filters button.is-active,.film-app[data-theme] .film-brief-actions>a:first-child { background:var(--button); color:#fff!important; }
+.film-app[data-theme] .film-project-source { background:transparent!important; color:var(--f-red)!important; border-color:var(--f-line); }
+.film-app[data-theme] .film-project-details { margin-top:25px; }
+.film-app[data-theme] .film-project-details summary { min-height:48px; line-height:1.6; }
+.film-app[data-theme] .film-project-detail-content { backdrop-filter:none; }
+.film-app[data-theme] :is(.film-entrance,.film-universe,.film-projects,.film-finale) { background:radial-gradient(ellipse at 80% 25%,var(--accent-soft),transparent 60%),var(--f-ink); }
+.film-app[data-theme] :is(.film-brief,.film-workbench,.film-scene-divider) { background:var(--f-ink); }
+.film-app[data-theme] .film-entrance::after { background:linear-gradient(transparent,var(--f-ink)); }
+.film-app[data-theme] .film-entrance-bottom { background:linear-gradient(0deg,var(--f-ink),transparent); border-color:var(--f-line); color:var(--f-muted); }
+.film-app[data-theme] .film-entrance-bottom :is(strong,a) { color:var(--f-white); }
+.film-app[data-theme] .film-header { border-color:var(--f-line); }
+.film-app[data-theme] .film-navigation a { color:var(--f-muted); }
+.film-app[data-theme] .film-navigation a:hover { color:var(--f-red); }
+.film-app[data-theme] :is(.film-theme-toggle,.film-menu-button) { background:var(--panel); border-color:var(--f-line); color:var(--f-white); }
+.film-app[data-theme] :is(.film-kicker,.film-scene-divider-index) { color:var(--f-red); }
+.film-app[data-theme] :is(.film-side-label,.film-scene-divider-center,.film-hero-description,.film-workbench-toolhead>p,.film-workbench-usecase>span,.film-workbench-metric small,.film-accolades span,.film-finale-foot) { color:var(--f-muted); }
+.film-app[data-theme] .film-entrance-subtitle { color:var(--f-white); }
+.film-app[data-theme] .film-hero-actions .film-brief-anchor { color:var(--f-white)!important; background:transparent; text-shadow:none; border-color:var(--f-line); }
+.film-app[data-theme] .film-resume-link--hero { background:var(--button); border-color:var(--button); color:#fff; }
+.film-app[data-theme] :is(.film-skill-card,.film-brief-panel,.film-brief-proof,.film-project-card,.film-workbench-feature,.film-workbench-tool,.film-workbench-evidence,.film-project-detail-content,.film-project-diagram,.film-project-evidence-image) { background:var(--panel); color:var(--f-white); border-color:var(--f-line); box-shadow:0 12px 36px #00000008; }
+.film-app[data-theme] :is(.film-brief-actions>a,.film-finale-links a) { background:var(--panel); color:var(--f-white)!important; border-color:var(--f-line); }
+.film-app[data-theme] .film-brief-actions>a:first-child { background:var(--button); color:#fff!important; }
+.film-app[data-theme] .film-project-filters button { background:var(--panel); color:var(--f-white)!important; border-color:var(--f-line); min-height:46px; }
+.film-app[data-theme] .film-project-filters button.is-active { background:var(--button); color:#fff!important; }
+.film-app[data-theme] .film-workbench-tool-symbol { color:var(--f-red); background:var(--accent-soft); }
+.film-app[data-theme] .film-workbench-usecase { background:transparent; border-color:var(--f-line); }
+.film-app[data-theme] .film-workbench-evidence-head :is(h3,p) { color:var(--f-white); }
+.film-app[data-theme] .film-scene-navigation { background:var(--panel); border-color:var(--f-line); }
+.film-app[data-theme] :is(.film-scene-navigation-label,.film-scene-number) { color:var(--f-muted); }
+.film-app[data-theme] .film-scene-dot { border-color:var(--f-muted); }
+.film-app[data-theme] .film-scene-navigation a.is-active .film-scene-dot { background:var(--f-red); border-color:var(--f-red); box-shadow:0 0 0 4px var(--accent-soft); }
+.film-app[data-theme] .film-reading-progress-bar { background:var(--f-red); box-shadow:none; }
+.film-app[data-theme] .film-project-card { border-radius:8px; backdrop-filter:blur(12px); }
+.film-app[data-theme] .film-project-detail-content { border-radius:8px; }
+.film-app[data-theme] .film-project-orb { border-color:var(--f-line); box-shadow:none; }
+.film-app[data-theme] .film-project-card--flagship .film-project-orb { border-color:var(--f-red); }
+.film-app[data-theme] .film-project-art::before { border-color:var(--f-line); }
+/* The time machine keeps its previous colours and all original sizing/behavior. */
+.film-app[data-theme=dark] .film-time { color:#f2f0eb; --f-red:#e53b32; }
+.film-app[data-theme=light] .film-time { color:#25202b; --f-red:#a43740; }
+@media(min-width:701px) { .film-app[data-theme] .film-header .film-navigation { background:transparent; } }
+@media(max-width:700px) {
+ .film-app[data-theme] .film-header .film-navigation { background:var(--f-ink); }
+ .film-app[data-theme] .film-project-cards { grid-template-columns:1fr; gap:24px; margin-top:40px; }
+ .film-app[data-theme] .film-project-card:nth-child(even) { margin-top:0; }
+ .film-app[data-theme] .film-project-information { padding:24px; }
+ .film-app[data-theme] .film-project-information h3 { font-size:25px; }
+ .film-app[data-theme] .film-project-filters button { flex:1 1 42%; font-size:10px; }
+ .film-app[data-theme] .film-project-art { min-height:190px; }
+}
+@media(prefers-reduced-motion:reduce) { .film-app[data-theme] .film-project-card:nth-child(even) { margin-top:0; } }
+.film-app[data-theme] .film-project-card--flagship .film-project-glyph { font-size:clamp(36px,5.3vw,72px); white-space:nowrap; }
+.film-app[data-theme] :is(.film-ambient,.film-portrait-spotlight,.film-finale-aura,.film-project-aura) { background:radial-gradient(ellipse at center,var(--accent-soft),transparent 70%); }
+@media(max-width:700px) { .film-app[data-theme] .film-project-card--flagship .film-project-glyph { font-size:clamp(30px,9vw,52px); } }

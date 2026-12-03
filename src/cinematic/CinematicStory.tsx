@@ -1,20 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowDown, ChevronRight, GitBranch, Mail, Moon, MoveUpRight, Sun } from 'lucide-react'
-import { m, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import fallbackPortrait from '../assets/dwaraknath-portrait.jpg'
 import { career, featuredProjects, skillGroups, credentials, identity, contactLinks } from '../data/cinematic'
 import { ProjectCard } from './ProjectCard'
 import { ScrollProgress } from './ScrollProgress'
 import { SceneNavigation } from './SceneNavigation'
 import { SceneDivider } from './SceneDivider'
-import { CinematicLayer } from './CinematicLayer'
-import { director, useCinematicDirector } from './director'
 import { EngineeringWorkbench } from './EngineeringWorkbench'
 import { RecruiterOverview } from './RecruiterOverview'
 import './CinematicStory.css'
 import { useCardProximity } from './useCardProximity'
 import './CardProximity.css'
-import './V10.css'
+import './ThemeRefresh.css'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -22,18 +20,12 @@ type Theme = 'dark' | 'light'
 
 function StoryHeader({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
   const [menu, setMenu] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setMenu(false); menuButton.current?.focus() } }
-    document.addEventListener('keydown', escape)
-    return () => document.removeEventListener('keydown', escape)
-  }, [])
   return (
     <header className="film-header">
       <a className="film-monogram" href="#intro" aria-label="Dwaraknath Balaji, home">DB<span>.</span></a>
       <span className="film-header-label">DWARAKNATH BALAJI <i /> AI ENGINEER</span>
       <button className="film-theme-toggle" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'}>{theme === 'dark' ? <Sun size={17} aria-hidden="true"/> : <Moon size={17} aria-hidden="true"/>}<span>{theme === 'dark' ? 'LIGHT' : 'DARK'}</span></button>
-      <button ref={menuButton} className="film-menu-button" type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="film-nav">MENU <span>{menu ? '−' : '+'}</span></button>
+      <button className="film-menu-button" type="button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="film-nav">MENU <span>{menu ? '−' : '+'}</span></button>
       <nav id="film-nav" className={menu ? 'film-navigation is-open' : 'film-navigation'} aria-label="Portfolio scenes">
         {[['intro','Introduction'],['snapshot','Quick Brief'],['universe','The work'],['timeline','Timeline'],['workbench','Tools & Work'],['projects','Projects'],['finale','Contact']].map(([id,label])=><a key={id} onClick={()=>setMenu(false)} href={`#${id}`}>{label}</a>)}
       </nav>
@@ -43,17 +35,21 @@ function StoryHeader({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: ()
 
 function Entrance() {
   const reduce = useReducedMotion()
+  const sectionRef=useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({target: sectionRef, offset: ['start start','end start']})
+  const portraitY = useTransform(scrollYProgress,[0,1],[0,100])
+  const textY = useTransform(scrollYProgress,[0,1],[0,-65])
+  const opacity = useTransform(scrollYProgress,[0,.75],[1,.25])
   return (
-    <section id="intro" className="film-scene film-entrance" aria-label="Introduction">
-      <div className="opening-composition">
+    <section id="intro" ref={sectionRef} className="film-scene film-entrance" aria-label="Introduction">
       <div className="film-ambient film-ambient-blue" aria-hidden="true"/>
       <div className="film-grain" aria-hidden="true"/>
       <div className="film-entrance-light film-entrance-light-a" aria-hidden="true"/>
       <div className="film-entrance-light film-entrance-light-b" aria-hidden="true"/>
       <span className="film-side-label">A PERSONAL STORY IN FIVE SCENES · {new Date().getFullYear()}</span>
-      <m.div className="film-entrance-type" >
+      <m.div className="film-entrance-type" style={reduce?undefined:{y:textY,opacity}}>
         <m.p className="film-kicker" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.8}}>01 / THE OPENING — ENGINEERING INTELLIGENCE</m.p>
-        <h1 id="hero-title"><m.span initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,ease}}>DWARAKNATH</m.span><m.span className="film-title-second" initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,delay:.15,ease}}>BALAJI<span className="film-accent">.</span></m.span></h1>
+        <h1><m.span initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,ease}}>DWARAKNATH</m.span><m.span className="film-title-second" initial={reduce?false:{y:'115%'}} animate={{y:0}} transition={{duration:1.2,delay:.15,ease}}>BALAJI<span className="film-accent">.</span></m.span></h1>
         <m.p className="film-entrance-subtitle" initial={reduce?false:{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.55}}>AI ENGINEER <span>—</span> RAG / MULTI-AGENT SYSTEMS</m.p>
         <p className="film-hero-description">Enterprise AI, full-stack agentic applications and evidence-based evaluation.</p>
         <div className="film-hero-actions">
@@ -63,16 +59,14 @@ function Entrance() {
         <a className="film-brief-anchor" href="#finale">CONTACT <ChevronRight size={15} aria-hidden="true"/></a>
         </div>
       </m.div>
-      <m.div className="film-portrait-wrap" >
+      <m.div className="film-portrait-wrap" style={reduce?undefined:{y:portraitY}}>
         <div className="film-portrait-spotlight" aria-hidden="true"/>
-        <div className="film-portrait-rings" aria-hidden="true"/>
-        <m.img className="film-portrait" src="/cinematic/character/original.webp" srcSet="/cinematic/character/original-small.webp 560w, /cinematic/character/original.webp 1122w" sizes="(max-width: 767px) 80vw, 46vw" onError={e=>{e.currentTarget.onerror=null; e.currentTarget.srcset=''; e.currentTarget.src=fallbackPortrait}} width="1122" height="1402" alt="Dwaraknath Balaji in a black suit" fetchPriority="high" initial={reduce?false:{opacity:0,y:95,scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:1.35,delay:.15,ease}}/>
+        <m.img className="film-portrait" src="/hero-portrait-cutout.webp" onError={e=>{e.currentTarget.onerror=null; e.currentTarget.src=fallbackPortrait}} width="1122" height="1402" alt="Dwaraknath Balaji in a black suit" fetchPriority="high" initial={reduce?false:{opacity:0,y:95,scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:1.35,delay:.15,ease}}/>
       </m.div>
       <div className="film-entrance-bottom">
         <span>BUILDING SYSTEMS THAT <strong>RETRIEVE, REASON & ACT.</strong></span>
         <a href="#universe">SCROLL TO ENTER <ArrowDown size={15}/></a>
         <span className="film-index">01 / 05</span>
-      </div>
       </div>
     </section>
   )
@@ -80,15 +74,18 @@ function Entrance() {
 
 function Universe() {
   const reduce=useReducedMotion()
+  const ref=useRef<HTMLElement>(null)
+  const { scrollYProgress }=useScroll({target:ref,offset:['start end','end start']})
+  const orbY=useTransform(scrollYProgress,[0,1],[-85,90])
+  const orbRotation=useTransform(scrollYProgress,[0,1],[-25,30])
   return (
-    <section id="universe" className="film-scene film-universe">
+    <section id="universe" className="film-scene film-universe" ref={ref}>
       <div className="film-universe-orbital" aria-hidden="true">
-        <m.div className="film-universe-halo" >
+        <m.div className="film-universe-halo" style={reduce?undefined:{y:orbY,rotate:orbRotation}}>
           <div className="film-orbit film-orbit-a"/><div className="film-orbit film-orbit-b"/><div className="film-orbit film-orbit-c"/><div className="film-core"/>
         </m.div>
       </div>
       <div className="film-scene-content film-universe-content">
-        <div className="neural-caption" aria-hidden="true"><span>CONNECTED INTELLIGENCE</span><span>RETRIEVE / REASON / ACT</span></div>
         <p className="film-kicker">02 / THE INTELLIGENCE UNIVERSE</p>
         <h2>WHERE DATA<br/><em>BECOMES</em><br/>DECISIONS<span className="film-accent">.</span></h2>
         <p className="film-universe-summary">{identity.summary}</p>
@@ -107,24 +104,13 @@ function Universe() {
 
 const years=[2024,2025,2026]
 function TimeMachine() {
-  const [year,setYear]=useState(2024)
-  const lastProgress = useRef(-1)
+  const [year,setYear]=useState(2025)
   const reduce=useReducedMotion()
-  useEffect(() => {
-    const update = () => {
-      if (director.scene !== 'timeline') return
-      if (Math.abs(director.progress - lastProgress.current) < .001) return
-      lastProgress.current = director.progress
-      const next = years[Math.min(2, Math.floor(director.progress * 3))]
-      director.year = next
-      setYear(next)
-    }
-    director.listeners.add(update)
-    return () => { director.listeners.delete(update) }
-  }, [])
-  const selectYear = (value: number) => {
-    director.selectYear(value)
-    setYear(value)
+  function handlePointerMove(e:PointerEvent<HTMLDivElement>) {
+    if(e.pointerType!=='mouse')return
+    const rect=e.currentTarget.getBoundingClientRect()
+    const ratio=(e.clientX-rect.left)/rect.width
+    setYear(ratio<1/3?2024:ratio<2/3?2025:2026)
   }
   return (
     <section id="timeline" className="film-scene film-time">
@@ -132,14 +118,14 @@ function TimeMachine() {
         <p className="film-kicker">03 / TIME MACHINE</p>
         <div className="film-time-head"><h2>THE MAKING<br/>OF AN <em>ENGINEER.</em></h2><p>From the foundations of software to dependable AI systems. Choose a year to explore the journey.</p></div>
         <div className="film-clock-zone">
-          <div className="film-clock" aria-hidden="true"><div className="film-clock-face"><span>12</span><span>03</span><span>06</span><span>09</span></div><m.div className="film-clock-hand" animate={reduce?undefined:{rotate:(year-2024)*48-48}} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 105, damping: 20 }}/><span className="film-clock-pin"/></div>
+          <div className="film-clock" aria-hidden="true" onPointerMove={handlePointerMove}><div className="film-clock-face"><span>12</span><span>03</span><span>06</span><span>09</span></div><m.div className="film-clock-hand" animate={reduce?undefined:{rotate:(year-2024)*48-48}} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 105, damping: 20 }}/><span className="film-clock-pin"/></div>
           <div className="film-year-readout" aria-live="polite">{year}</div>
           <div className="film-year-buttons" aria-label="Choose a timeline year">
-            {years.map(y=><button type="button" aria-pressed={year===y} className={year===y?'is-active':''} key={y} onClick={()=>selectYear(y)}>{y}</button>)}
+            {years.map(y=><button type="button" aria-pressed={year===y} className={year===y?'is-active':''} key={y} onClick={()=>setYear(y)}>{y}</button>)}
           </div>
         </div>
         <div className="film-timeline-items">
-          {career.map(item=><m.article key={item.title} className="film-timeline-card" data-year-active={(item.years as readonly number[]).includes(year)} initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.38}}><span>{item.period}</span><div><h3>{item.title}</h3><p className="film-timeline-place">{item.company}</p><p>{item.description}</p></div></m.article>)}
+          {career.filter(item=>(item.years as readonly number[]).includes(year)).map(item=><m.article key={item.title} className="film-timeline-card" initial={reduce?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.38}}><span>{item.period}</span><div><h3>{item.title}</h3><p className="film-timeline-place">{item.company}</p><p>{item.description}</p></div></m.article>)}
         </div>
       </div>
     </section>
@@ -147,12 +133,16 @@ function TimeMachine() {
 }
 
 function ProjectUniverse() {
+  const reduce=useReducedMotion()
+  const ref=useRef<HTMLElement>(null)
+  const {scrollYProgress}=useScroll({target:ref,offset:['start end','end start']})
+  const shift=useTransform(scrollYProgress,[0,1],[-60,45])
   const [filter,setFilter]=useState<'all' | 'professional' | 'personal' | 'ml'>('all')
   const visibleProjects=featuredProjects.map((project,index)=>({project,index})).filter(({project})=>filter==='all' || project.kind===filter)
   return (
-    <section id="projects" className="film-scene film-projects">
+    <section id="projects" className="film-scene film-projects" ref={ref}>
       <div className="film-project-grid" aria-hidden="true"/>
-      <m.div className="film-project-aura"  aria-hidden="true"/>
+      <m.div className="film-project-aura" style={reduce?undefined:{y:shift}} aria-hidden="true"/>
       <div className="film-scene-content">
         <p className="film-kicker">04 / PROJECT UNIVERSE</p>
         <h2>BUILT TO <em>MATTER.</em></h2>
@@ -174,8 +164,7 @@ function Finale() {
   return (
     <footer id="finale" className="film-scene film-finale">
       <div className="film-finale-aura" aria-hidden="true"/>
-      <div className="film-finale-horizon" aria-hidden="true"/>
-      <div className="film-finale-silhouette" aria-hidden="true"><img src="/cinematic/character/back.webp" alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none'}}/></div>
+      <div className="film-finale-silhouette" aria-hidden="true"><img src="/hero-portrait-cutout.webp" alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none'}}/></div>
       <div className="film-scene-content film-finale-content">
         <p className="film-kicker">05 / THE FINALE</p>
         <m.p className="film-finale-heading" initial={reduce?false:{opacity:0,y:55}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:reduce?0:.95,ease}}>LET'S BUILD<br/>SOMETHING<br/><em>INTELLIGENT.</em></m.p>
@@ -202,7 +191,6 @@ function Finale() {
 export function CinematicStory() {
   const root = useRef<HTMLDivElement>(null)
   useCardProximity(root)
-  useCinematicDirector(root)
   const [theme, setTheme] = useState<Theme>(() => {
     try { return window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark' }
     catch { return 'dark' }
@@ -214,12 +202,11 @@ export function CinematicStory() {
   }, [theme])
   return (
     <div ref={root} className="film-app" data-theme={theme}>
-      <a className="film-skip" href="#snapshot">Skip introduction / Recruiter Quick Brief</a>
-      <CinematicLayer theme={theme}/>
+      <a className="film-skip" href="#universe">Skip introduction</a>
       <ScrollProgress/>
       <StoryHeader theme={theme} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}/>
       <SceneNavigation/>
-      <main id="main-content" tabIndex={-1}>
+      <main>
         <Entrance/>
         <RecruiterOverview/>
         <SceneDivider step={0}/>

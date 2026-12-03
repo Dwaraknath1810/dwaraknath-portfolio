@@ -24,11 +24,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Temporary media, local captures, source footage, compiler and browser caches
-*.tsbuildinfo
-playwright-report/
-test-results/
-public/cinematic/**/*.mp4
-public/cinematic/**/*.mov
-public/cinematic/**/*.webm

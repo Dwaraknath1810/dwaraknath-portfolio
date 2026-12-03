@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - feature/original-five-scene-cinematic-story
-      - feature/portfolio-v10-3d-cinematic
       - main
   pull_request:
     branches:
@@ -26,18 +25,3 @@ jobs:
         run: npm run lint
       - name: TypeScript and production build
         run: npm run build
-      - name: Browser verification against production build
-        env:
-          CHROME_BINARY: /usr/bin/google-chrome
-        run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/portfolio-preview.log 2>&1 &
-          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ && break || sleep 1; done
-          npm run test:browser
-      - name: Upload visual and interaction evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cinematic-browser-evidence
-          path: |
-            .qa/v10/*.png
-            .qa/v10/report.json
