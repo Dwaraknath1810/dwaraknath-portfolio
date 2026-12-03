@@ -1,0 +1,128 @@
+[
+  {
+    "path": "src/sections/Projects.tsx",
+    "bytes": 2760,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Hero.tsx",
+    "bytes": 6552,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Experience.tsx",
+    "bytes": 1551,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Philosophy.tsx",
+    "bytes": 1624,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Contact.tsx",
+    "bytes": 1824,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Capabilities.tsx",
+    "bytes": 1042,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Expertise.tsx",
+    "bytes": 1149,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/About.tsx",
+    "bytes": 894,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/sections/Interlude.tsx",
+    "bytes": 3430,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/components/ui/SectionLabel.tsx",
+    "bytes": 218,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/components/ui/ProjectArtwork.tsx",
+    "bytes": 4885,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/components/ui/Reveal.tsx",
+    "bytes": 891,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/components/layout/Footer.tsx",
+    "bytes": 456,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/components/layout/Header.tsx",
+    "bytes": 5534,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/data/portfolio.ts",
+    "bytes": 7161,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/styles/header.css",
+    "bytes": 5032,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/styles/artwork.css",
+    "bytes": 12906,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/styles/cinematic.css",
+    "bytes": 15069,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/cinematic/"
+  },
+  {
+    "path": "src/assets/dwaraknath-portrait-small.jpg",
+    "bytes": 59202,
+    "reason": "Superseded, unreachable pre-cinematic component tree or its exclusive styles/assets",
+    "replacement": "src/assets/dwaraknath-portrait.jpg"
+  },
+  {
+    "path": "src/assets/dwaraknath-portrait.png",
+    "bytes": 1778210,
+    "reason": "Byte-identical duplicate; source/reference preserved",
+    "replacement": "dwaraknath-portrait.png"
+  },
+  {
+    "path": "public/hero-portrait-cutout.webp",
+    "bytes": 122718,
+    "reason": "Byte-identical duplicate; source/reference preserved",
+    "replacement": "public/cinematic/character/original.webp"
+  }
+]

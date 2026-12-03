@@ -13,7 +13,7 @@ const page = read('index.html')
 
 const requiredFiles = [
   'public/Dwaraknath_Balaji_AI_Engineer_Resume.pdf',
-  'public/hero-portrait-cutout.webp',
+  'public/cinematic/character/original.webp',
   'public/openai-blossom.svg',
   'public/projects/agent-intelligence.svg',
   'public/projects/jarvis.svg',
@@ -24,6 +24,9 @@ const requiredFiles = [
   'public/projects/driver-drowsiness-training-accuracy.png',
   'public/projects/driver-drowsiness-training-loss.png',
 ]
+for (const pose of ['front','angle-45','side','back','walking','closeup','original']) {
+  requiredFiles.push(`public/cinematic/character/${pose}.webp`, `public/cinematic/character/${pose}-small.webp`)
+}
 for (const file of requiredFiles) {
   const absolute = resolve(base,file)
   assert(existsSync(absolute), `Required portfolio asset missing: ${file}`)
