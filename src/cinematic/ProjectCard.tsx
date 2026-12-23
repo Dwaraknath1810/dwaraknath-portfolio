@@ -1,5 +1,5 @@
 import { type PointerEvent } from 'react'
-import { m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { type PortfolioProject as Project } from '../data/cinematic'
 
 /**
@@ -14,6 +14,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const lightY = useMotionValue(42)
   const rotateX = useSpring(tiltXTarget, { stiffness: 120, damping: 24 })
   const rotateY = useSpring(tiltYTarget, { stiffness: 120, damping: 24 })
+  const foregroundX = useTransform(rotateY, [-3.5, 3.5], [-20, 20])
+  const foregroundY = useTransform(rotateX, [-3.5, 3.5], [12, -12])
+  const backgroundX = useTransform(rotateY, [-3.5, 3.5], [22, -22])
   const spotlight = useMotionTemplate`radial-gradient(circle at ${lightX}% ${lightY}%, rgba(188, 208, 255, .22), transparent 52%)`
 
   function move(event: PointerEvent<HTMLElement>) {
@@ -49,9 +52,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     >
       <m.div className="film-project-glare" style={reduce ? undefined : { background: spotlight }} aria-hidden="true" />
       <div className={`film-project-art film-project-art-${project.art}`} aria-hidden="true">
-        <div className="film-project-orb film-project-orb--outer" />
-        <div className="film-project-orb film-project-orb--inner" />
-        <div className="film-project-glyph">{project.glyph}</div>
+        <m.div className="project-stack" style={reduce ? undefined : { x: backgroundX }}>
+          <i/><i/><i/>
+        </m.div>
+        <m.div className="film-project-glyph" style={reduce ? undefined : { x: foregroundX, y: foregroundY, rotateY, rotateX, transformPerspective: 550 }}>{project.glyph}</m.div>
         <span>CASE / {String(index + 1).padStart(2, '0')}</span>
       </div>
       <div className="film-project-information">
@@ -63,7 +67,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <div className="film-project-tags" aria-label="Project technologies">
           {project.stack.map(technology => <span key={technology}>{technology}</span>)}
         </div>
-        {project.sourceUrl && <a className="film-project-source" href={project.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View the public GitHub repository for ${project.name}`}>VIEW VERIFIED GITHUB CODE <span aria-hidden="true">↗</span></a>}
+        {project.sourceUrl && <a className="film-project-source" href={project.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`View the public GitHub repository for ${project.name}`}>VIEW GITHUB CODE <span aria-hidden="true">↗</span></a>}
         {project.restrictedSourceUrl && <a className="film-project-source" href={project.restrictedSourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open GitHub repository for ${project.name} (access required)`}>VIEW GITHUB CODE <span aria-hidden="true">↗</span></a>}
         {project.kind === 'personal' && <p className="film-project-private">PRIVATE REPOSITORY · GITHUB ACCESS REQUIRED</p>}
         <details className="film-project-details">

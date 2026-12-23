@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 .npm-cache
 .qa
+.local-models/
 dist
 dist-ssr
 *.local

@@ -320,30 +320,9 @@
   mix-blend-mode: screen;
   opacity: .58;
 }
-.film-project-orb {
-  position: absolute;
-  z-index: 0;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(217, 232, 255, .35);
-  box-shadow: 0 0 45px rgba(118,161,245,.15);
-  pointer-events: none;
-}
-.film-project-orb--outer {
-  width: min(70%, 360px);
-  transform: rotateX(56deg) rotateZ(-32deg);
-}
-.film-project-orb--inner {
-  width: min(52%, 245px);
-  transform: rotateY(60deg) rotateZ(25deg);
-  border-color: rgba(240, 175, 215, .42);
-}
 .film-project-card--interactive .film-project-glyph {
   transform: perspective(550px) rotateY(-12deg) translateZ(20px);
   text-shadow: 0 0 45px rgba(206,223,255,.35);
-}
-.film-project-card--interactive:hover .film-project-orb--outer {
-  border-color: rgba(227,224,255,.7);
 }
 .film-project-card--interactive .film-project-information > p {
   max-width: 58ch;
@@ -356,7 +335,6 @@
 }
 @media (max-width: 700px) {
   .film-reading-progress { height: 2px; }
-  .film-project-orb--outer { width: 78%; }
   .film-project-card--interactive .film-project-glyph {
     transform: none;
     font-size: clamp(76px, 22vw, 132px);
@@ -891,7 +869,6 @@
 .film-project-art-research {background:radial-gradient(ellipse at 55% 45%,#22556899,transparent 61%),linear-gradient(130deg,#0a1b31,#101026)}
 .film-project-art-assistant {background:radial-gradient(circle at 50% 50%,#17636a99,transparent 53%),linear-gradient(145deg,#051d26,#0b111b)}
 .film-project-card--flagship .film-project-glyph {font-size:clamp(40px,6.3vw,88px);color:#d2faff;letter-spacing:-.08em}
-.film-project-card--flagship .film-project-orb {border-color:#82e4ed88}
 .film-project-information .film-project-subtitle {font-size:15px;font-weight:650;color:var(--f-muted);margin-top:8px}
 .film-project-information .film-project-private {font-size:10px;color:#a5d7de;letter-spacing:.09em;margin-top:19px}
 .film-case-list {font-size:13px;line-height:1.75;margin:12px 0 0;padding-left:20px;color:#c5c5d5}

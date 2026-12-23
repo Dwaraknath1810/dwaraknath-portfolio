@@ -29,6 +29,7 @@ export function useCardProximity(root: RefObject<HTMLDivElement | null>) {
         active.removeAttribute('data-proximity')
         active.style.removeProperty('--card-pointer-x')
         active.style.removeProperty('--card-pointer-y')
+        active.style.removeProperty('--card-rotation')
         active = null
       }
     }
@@ -54,6 +55,9 @@ export function useCardProximity(root: RefObject<HTMLDivElement | null>) {
       if (active !== closest) { clear(); active = closest }
       if (!active) return
       const rect = active.getBoundingClientRect()
+      const dx = Math.max(-1, Math.min(1, 2 * (x - rect.left) / rect.width - 1))
+      const dy = Math.max(-1, Math.min(1, 2 * (y - rect.top) / rect.height - 1))
+      active.style.setProperty('--card-rotation', `${-dy} ${dx} 0 ${Math.hypot(dx, dy) * 3}deg`)
       active.style.setProperty('--card-pointer-x', `${Math.max(0, Math.min(rect.width, x - rect.left))}px`)
       active.style.setProperty('--card-pointer-y', `${Math.max(0, Math.min(rect.height, y - rect.top))}px`)
       active.setAttribute('data-proximity', 'true')

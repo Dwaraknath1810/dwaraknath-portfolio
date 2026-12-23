@@ -1,7 +1,11 @@
-import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { Component, lazy, Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 const World = lazy(() => import('./World'))
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+function subscribeToMotion(update: () => void) {
+  motionPreference.addEventListener('change', update)
+  return () => motionPreference.removeEventListener('change', update)
+}
 class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => void }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
@@ -11,7 +15,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
 
 /** The entire rendering engine is optional; HTML and the original portrait load first. */
 export function CinematicLayer({ theme }: { theme: 'light' | 'dark' }) {
-  const reduced = useReducedMotion()
+  const reduced = useSyncExternalStore(subscribeToMotion, () => motionPreference.matches)
   const [capable, setCapable] = useState(false)
   const [ready, setReady] = useState(false)
   useEffect(() => {
