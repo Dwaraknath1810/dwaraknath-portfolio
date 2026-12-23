@@ -14,6 +14,7 @@ export function EngineeringWorkbench() {
           <h2 id="workbench-title">TOOLS ARE ONLY<br/><em>THE BEGINNING.</em></h2>
           <p>How I approach problems matters more than a list of logos. I combine engineering tools with retrieval design, structured reasoning, and evidence-led evaluation.</p>
         </div>
+        <div className="scene-stage" aria-hidden="true"/>
         <div className="film-workbench-featured" aria-label="AI workspace capabilities">
           {featuredAIWorkspaces.map((tool,i)=>
             <m.article

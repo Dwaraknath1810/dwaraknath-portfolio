@@ -12,7 +12,7 @@
   }
   .film-app :is(.film-skill-card,.film-timeline-card,.film-project-card,.film-brief-panel,.film-brief-proof,.film-workbench-feature,.film-workbench-tool,.film-workbench-evidence,.film-workbench-metric) {
     position: relative;
-    transition: border-color .3s ease, background .3s ease, transform .35s ease, translate .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
+    transition: border-color .3s ease, background .3s ease, transform .35s ease, rotate .24s ease-out, translate .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
   }
   .film-app :is(.film-skill-card,.film-timeline-card,.film-project-card,.film-brief-panel,.film-brief-proof,.film-workbench-feature,.film-workbench-tool,.film-workbench-evidence,.film-workbench-metric)::after {
     content: '';
@@ -32,6 +32,7 @@
   /* Independent translate preserves Framer Motion's existing transform and project tilt. */
   .film-app [data-proximity="true"]:not(.film-project-card,.film-workbench-evidence) {
     translate: 0 -3px;
+    rotate: var(--card-rotation,none);
   }
   .film-app [data-proximity="true"]::after { opacity: 1; }
   .film-app [data-proximity="true"]:is(.film-skill-card,.film-workbench-feature,.film-workbench-tool):hover { translate: 0; }

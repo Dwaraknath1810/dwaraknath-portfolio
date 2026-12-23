@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight, BriefcaseBusiness, Code2, FileText, Mail, ShieldCheck } from 'lucide-react'
 import { m, useReducedMotion } from 'framer-motion'
-import { career, contactLinks, featuredProjects, identity } from '../data/cinematic'
+import { career, contactLinks, evidenceHighlights, featuredProjects, identity } from '../data/cinematic'
 import './RecruiterOverview.css'
 
 const resumePath = '/Dwaraknath_Balaji_AI_Engineer_Resume.pdf'
@@ -27,13 +27,18 @@ export function RecruiterOverview() {
           viewport={{ once: true, amount: .2 }}
           transition={{ duration: reduced ? 0 : .7 }}
         >
-          <p className="film-kicker">RECRUITER FAST TRACK / THE QUICK BRIEF</p>
+          <p className="film-kicker">THE QUICK BRIEF</p>
           <div className="film-brief-headline">
             <h2 id="film-brief-title">THE WORK.<br/><em>IN FOCUS.</em></h2>
             <p>{identity.summary} Prefer the details? The resume, work history, and public project notebooks are available right here.</p>
           </div>
         </m.div>
+        <div className="scene-stage" aria-hidden="true" />
 
+        <div className="proof-rail">
+          {evidenceHighlights.map(item => <div key={item.label}><strong>{item.value}</strong><span>{item.label}<small>{item.note}</small></span></div>)}
+        </div>
+        <p className="film-brief-evidence-note">Project results and academic record as reported in my resume.</p>
         <div className="film-brief-feature-grid">
           <article className="film-brief-panel film-brief-career">
             <div className="film-brief-panel-title"><BriefcaseBusiness size={18} aria-hidden="true" /><h3>CAREER AT A GLANCE</h3></div>

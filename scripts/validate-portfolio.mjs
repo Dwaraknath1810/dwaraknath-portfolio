@@ -10,6 +10,11 @@ const nav = read('src/cinematic/SceneNavigation.tsx')
 const project = read('src/cinematic/ProjectCard.tsx')
 const portfolio = read('src/data/cinematic.ts')
 const page = read('index.html')
+const depth = readFileSync(resolve(base,'public/portrait-depth.bin'))
+assert.equal(depth.length,224*280,'Incorrect MapAnything field dimensions')
+const foreground = depth.filter(value=>value>0)
+assert(foreground.length>10000 && foreground.length<depth.length*.9,'Invalid portrait silhouette')
+assert(new Set(foreground).size>100,'Portrait depth should vary across the subject')
 
 const requiredFiles = [
   'public/Dwaraknath_Balaji_AI_Engineer_Resume.pdf',
